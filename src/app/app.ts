@@ -1,12 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ButtonModule } from 'primeng/button';
+import { PersonnageCard } from './components/personnage-card/personnage-card';
+import { PersonnageList } from './components/personnage-list/personnage-list';
+import { NavBar } from './components/nav-bar/nav-bar';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ButtonModule, PersonnageCard, PersonnageList, NavBar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('projet-final-front');
-}
+export class App {}

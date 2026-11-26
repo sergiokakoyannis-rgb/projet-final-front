@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'primeflex/primeflex.css';
+@import 'primeicons/primeicons.css';
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');      /*Import de la police d'écriture*/
+
+
+
+body{
+    background-image: url("../public/images/theme-grec-jour.png");           /* Ajoute l'image en fond dans css*/
+    background-size: cover;                                                  /* Pour que l'image prenne toute la place*/
+    background-repeat: no-repeat;                                            /* Pour que l'image ne se répète pas*/
+    background-position: center top;
+    background-attachment: fixed;                                           /*fond reste immobile pendant le défilement*/
+    font-family: 'Cinzel',serif;                                           /*Police d'écriture importée*/
+    
+}
+
+
+.mode-sombre body{                                                          /* Pour utiliser le mode sombre*/
+    background-image: url("../public/images/theme-grec-nuit.png");
+}

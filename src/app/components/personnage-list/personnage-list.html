@@ -1,0 +1,9 @@
+<h1 class="flex justify-content-center">Heros</h1>
+
+<div class="grid w-7 mx-auto row-gap-4">                                                     <!--"px met de la marge à gauche et à droite"-->
+@for(persoBoucle of personnagesList()??[]; track persoBoucle.id){           <!--"grid créé des colonnes et dans l'enfant col-4 = 12/4 = 3col"-->
+    <div class="col-6 flex justify-content-center">                       
+    <app-personnage-card [personnage]="persoBoucle"/>
+    </div>
+}
+</div>

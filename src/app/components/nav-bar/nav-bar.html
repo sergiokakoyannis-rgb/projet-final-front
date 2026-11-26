@@ -1,0 +1,34 @@
+<header class="navbar-shadow p-1 mb-4">
+
+    <div class="grid align-items-center">
+
+        <div class="col-4"></div>                                                       <!--Cette div sert juste à combler lespace à gauche-->
+
+
+            <div class="col-4 text-center">
+             <a class="a" routerLink="/"><h1 class="h1">Olympe wiki</h1></a>                     <!--"Titre de la page cliquable vers le menu"-->             
+            </div>
+
+          <div class="col-4 flex justify-content-end align-items-center">
+
+
+            <div class="les3boutons flex gap-2 mr-8">
+                <button class="accueil" pButton routerLink="/">Accueil</button>
+                <button class="personnages" pButton routerLink="/personnage-list">Personnages</button>
+                <button class="zones" pButton>Zones</button>
+            </div>
+
+
+            <div class="flex gap-2">
+                <button class="ajouter" pButton>Ajouter</button>
+                <button class="connexion" pButton>Connexion</button>
+                <button pButton (click)="isDark.update(value => !value)">
+                    <i [class]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>

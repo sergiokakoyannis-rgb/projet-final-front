@@ -1,0 +1,43 @@
+.navbar-shadow{
+    box-shadow: 0 2px 8px -2px var(--p-primary-500); 
+}
+
+
+.h1{
+   color: #f4d16ff6;
+   text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+.a{
+    text-decoration: none;
+}
+
+.accueil{
+    opacity: 0.9;
+   
+    text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+.personnages{
+    opacity: 0.9;
+    
+    text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+.zones{
+    opacity: 0.9;
+   
+    text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+.ajouter{
+    opacity: 0.9;
+    
+    text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+.connexion{
+    opacity: 0.9;
+   
+    text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
