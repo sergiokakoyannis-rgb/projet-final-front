@@ -1,4 +1,22 @@
 .p-card{
     height: 28rem;
     width: 32rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-dynatos {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.contenu-carte{
+    position: relative;
+    z-index: 1;
+    color: #f4d16ff6;
+    opacity: 0.6;
 }

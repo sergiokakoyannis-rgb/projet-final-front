@@ -6,6 +6,5 @@ export interface Personnage {
     pointDeVie: number,
     agilite: number,
     mana: number,
-    histoire: string,
-    type : string
+    histoire: string
 }

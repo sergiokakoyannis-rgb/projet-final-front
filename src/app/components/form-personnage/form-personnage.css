@@ -1,0 +1,18 @@
+.form{
+    width: 200px;
+}
+
+
+.invalid-feedback{                                                              /*Display none retire affichage constant*/
+  display: none;
+  color: var(--p-red-500);
+}
+
+.ng-invalid.ng-dirty + .invalid-feedback,                        /*si validator invalid et si modifié alors on affiche feedback avec display block qui affiche*/
+.ng-invalid.ng-touched + .invalid-feedback{                      /*si validator invalid et si touché alors on affiche feedback avec display block qui affiche*/
+    display: block;
+}
+
+.p-inputtext.ng-invalid.ng-touched{                             /*si l'input est invalid ou touché alors la bordure devient rouge*/
+    border-color: var(--p-inputtext-invalid-border-color);
+}
