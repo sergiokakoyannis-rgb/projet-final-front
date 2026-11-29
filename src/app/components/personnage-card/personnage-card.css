@@ -2,21 +2,26 @@
     height: 28rem;
     width: 32rem;
     position: relative;
-    overflow: hidden;
+    overflow: hidden;                       /*Cache ce qui peut dépasser de la carte*/
 }
 
-.image-dynatos {
+.image-heros {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
+    inset: 0;                              /*Signifie que c'est collé sur les 4 bords (top-bot-right-left)*/
+    width: 100%;                           /*Prend toute la largeur dispo*/
+    height: 100%;                          /*Prend toute la hauteur dispo*/
+    object-fit:cover;                      /*La carte s'affiche mieux sans être déformé, à voir si c'est meiux ou non !*/
+    object-position: top;                 /*Notre héro avait la tête coupé donc ça a permit de recentrer*/ 
 }
 
 .contenu-carte{
-    position: relative;
-    z-index: 1;
     color: #f4d16ff6;
-    opacity: 0.6;
+    opacity: 0.8;
+}
+
+
+.actions-carte {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
 }

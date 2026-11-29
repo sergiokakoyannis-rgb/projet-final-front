@@ -13,6 +13,10 @@ export class PersonnageService {
         return this.httpClient.get<Personnage[]>('https://localhost:7204/api/Personnage')
     }
 
+    GetById(PersonnageId:number){
+        return this.httpClient.get<Personnage>(`https://localhost:7204/api/Personnage/${PersonnageId}`)
+    }    
+
     Create(Personnage: {nom:string,force:number,pointDeVie:number,agilite:number,mana:number,histoire:string}){
         return this.httpClient.post<Personnage>('https://localhost:7204/api/Personnage',Personnage);
     }

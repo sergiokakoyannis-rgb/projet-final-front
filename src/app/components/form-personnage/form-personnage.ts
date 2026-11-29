@@ -1,7 +1,7 @@
 import { PersonnageList } from './../personnage-list/personnage-list';
 import { Personnage } from './../../Models/Personnage';
 import { PersonnageService } from './../../Services/service-personnage';
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, input } from '@angular/core';
 import { Card } from 'primeng/card';
 import { InputText } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
@@ -16,12 +16,16 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class FormPersonnage {
 
-  //! INJECTION
+  //* INJECTION
   personnageService = inject(PersonnageService)
   router =inject(Router)
+
+  //*SiGNALS
+  //!Pour le GetById
+  personnageId = input<number>()                //Pour que le form puisse recevoir l'id du perso à modif.
  
 
- //! FORMULAIRE
+ //* FORMULAIRE
   form = new FormGroup({
 
     nom: new FormControl('',{validators:[Validators.required,Validators.minLength(3)],nonNullable:true}),
@@ -31,6 +35,29 @@ export class FormPersonnage {
     mana: new FormControl(0,{validators:Validators.required,nonNullable:true}),
     histoire: new FormControl('',{validators:[Validators.required,Validators.minLength(10)],nonNullable:true})
   });
+
+
+
+
+//! Pour le GetById
+  constructor(){
+    effect(() => {
+      const personnageId = this.personnageId()
+      if(personnageId)
+      {
+       this.personnageService.GetById(personnageId).subscribe( personnage => {
+        this.form.patchValue({
+          nom:personnage.nom,
+          force:personnage.force,
+          pointDeVie:personnage.pointDeVie,
+          agilite:personnage.agilite,
+          mana:personnage.mana,
+          histoire:personnage.histoire
+        })
+       })
+      }
+    })
+  }
 
 
 
