@@ -3,8 +3,8 @@
         
             <div class="field" >
                 <label for="nom">Nom</label>
-                <input formControlName="nom" type="text" pInputText class="w-full">
-                <small class="invalid-feedback">Champ requis min 3 caract.</small>
+                <input formControlName="nom" type="text" pInputText class="w-full" [readonly]="personnageId() !== undefined">       
+                <small class="invalid-feedback">Champ requis min 3 caract.</small>                         <!--Le readOnly empeche la modif du nom-->
             </div>
 
             <div class="field">
@@ -35,12 +35,20 @@
                 <label for="histoire">Histoire</label>
                 <input formControlName="histoire" type="text" pInputText class="w-full">
                 <small class="invalid-feedback">Champ requis min 10 caract</small>
-            </div>
+            </div> 
+            
 
-            <div class="flex justify-content-end gap-2">
-            <button pButton severity="secondary" routerLink="/personnage-list">Annuler</button>
-            <button pButton type="submit">Créer</button>
-            </div>
+            <div class="flex">
+                @if(personnageId()){
+                    <button pButton severity="danger" type="button" (click)="DeletePersonnage()">Supprimer</button> 
+                }
+                
+                <div class="flex gap-2 ml-auto">
+                <button pButton severity="secondary" routerLink="/personnage-list">Annuler</button>
+                <button pButton type="submit">{{personnageId()? 'Modifier': 'Créer'}}</button>               <!--Ternaire Modifier ou Créer-->
+                </div> 
+
+             </div>
 
         
     </form>

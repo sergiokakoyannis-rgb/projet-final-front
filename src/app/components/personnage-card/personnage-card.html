@@ -28,7 +28,7 @@
     
     
      <div class="flex gap-2 actions-carte">
-    <button pButton >Modifier</button>
+    <button pButton  [routerLink]="['/form-personnage',this.personnage()?.id]"><i class="icon pi pi-pencil"></i></button>
     <button pButton><i class="pi pi-thumbs-up"></i></button>
     <button pButton><i class="pi pi-thumbs-down"></i></button>
     </div>

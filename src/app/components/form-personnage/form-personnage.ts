@@ -60,16 +60,31 @@ export class FormPersonnage {
   }
 
 
-
   submit(){
     this.form.markAllAsTouched();
     if(this.form.invalid) return;
 
-    
     const valeurRécupérer = this.form.getRawValue();
+    const personnageId = this.personnageId();
 
-    this.personnageService.Create(valeurRécupérer).subscribe(() => 
-    void this.router.navigate(['/personnage-list'])
+    if(personnageId){
+
+      this.personnageService.Update(personnageId,valeurRécupérer).subscribe(() =>{
+        void this.router.navigate(['/personnage-list'])
+      })
+    }
+    else{
+      this.personnageService.Create(valeurRécupérer).subscribe(() => 
+       void this.router.navigate(['/personnage-list'])
     );
 }
 }
+
+DeletePersonnage(){
+  this.personnageService.Delete(this.personnageId()!).subscribe(()=>{
+    void this.router.navigate(['/personnage-list'])
+  })
+}
+ 
+}
+ 

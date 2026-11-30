@@ -20,4 +20,12 @@ export class PersonnageService {
     Create(Personnage: {nom:string,force:number,pointDeVie:number,agilite:number,mana:number,histoire:string}){
         return this.httpClient.post<Personnage>('https://localhost:7204/api/Personnage',Personnage);
     }
+
+    Update(PersonnageId:number, personnage:{nom:string,force:number,pointDeVie:number,agilite:number,mana:number,histoire:string}){
+        return this.httpClient.put<Personnage>(`https://localhost:7204/api/Personnage/${PersonnageId}`,personnage)
+    }
+
+    Delete(PersonnageId:number){
+        return this.httpClient.delete<Personnage>(`https://localhost:7204/api/Personnage/${PersonnageId}`)
+    }
 }
