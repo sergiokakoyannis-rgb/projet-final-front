@@ -1,3 +1,6 @@
-<app-nav-bar/>             <!--Le navbar reste toujours visible-->
-<router-outlet/>           <!--La redirection selon le click-->
+@if(!router.url.startsWith('/personnage-detail')) {
+    <app-nav-bar/>             <!--Le navbar reste toujours visible sauf sur la page de détail-->
+}
+
+<router-outlet/>               <!--La redirection selon le click-->
 

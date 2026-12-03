@@ -25,7 +25,11 @@
           <p class="m-2 ml-4 mt-5">{{personnage()?.histoire}}</p>
         </div>
     </div>
-    
+
+
+    <div>
+      <button class="button-detail" pButton [routerLink]="['/personnage-detail',this.personnage()?.id]">Voir details</button>
+    </div>
     
      <div class="flex gap-2 actions-carte">
     <button pButton  [routerLink]="['/form-personnage',this.personnage()?.id]"><i class="icon pi pi-pencil"></i></button>

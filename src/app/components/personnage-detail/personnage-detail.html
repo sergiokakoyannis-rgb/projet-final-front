@@ -1,0 +1,91 @@
+<div class="page-detail">
+    @if(personnage()?.nom === "Dynatos"){
+        <img  class="image-heros" src="/images/Dynatos-detail.png">
+    }
+    @if(personnage()?.nom === "Titan"){
+        <img class="image-heros" src="/images/Titan-detail.png">
+    }
+    @if(personnage()?.nom === "Kakos"){
+        <img class="image-heros" src="/images/Kakos-detail.png">
+    }
+    @if(personnage()?.nom === "Anastasia"){
+        <img class="image-heros" src="/images/Anastasia-detail.png">
+    }
+
+<button class="personnages" pButton routerLink="/personnage-list">Personnages</button>
+<h1 class="nom-heros">{{ personnage()?.nom }}</h1>
+
+
+
+<!--COMPETENCE UNIVERSELLE-->
+<div class="flex flex-column align-items-center mt-5">
+    <h2 class="titre-competences-universelles">Compétences universelles</h2>
+
+    <p-select
+        [options]="getCompetenceUniverselle() ?? []"
+        optionLabel="nom"
+        (onChange)="competenceUniverselleSelectionnee.set($event.value)"
+        placeholder="Choisir une compétence">
+    </p-select>
+
+    <p class="description">{{ competenceUniverselleSelectionnee()?.description }}</p>
+
+   @if (competenceUniverselleSelectionnee()) {
+    <video
+        [src]="'/videos/' + personnage()?.nom + '_' + competenceUniverselleSelectionnee()?.id + '.mp4'"
+        controls
+        style="width: 100%; max-width: 800px;">
+    </video>
+}
+</div>
+
+<!--COMPETENCE SIGNATURE-->
+<div class="flex flex-column align-items-center mt-5">
+    <h2 class="titre-competences-signatures">Compétences signatures</h2>
+
+    <p-select
+        [options]="getCompetenceSignature() ?? []"
+        optionLabel="nom"
+        placeholder="Choisir une compétence"
+        (onChange)="competenceSignatureSelectionnee.set($event.value)">
+    </p-select>
+
+    <p class="description">{{ competenceSignatureSelectionnee()?.description }}</p>
+
+     @if (competenceSignatureSelectionnee()) {
+    <video
+        [src]="'/videos/' + personnage()?.nom + '_' + competenceSignatureSelectionnee()?.id + '.mp4'"
+        controls
+        style="width: 100%; max-width: 800px;">
+    </video>
+}
+</div>
+
+<!--COMPETENCE ULTIME-->
+<div class="flex flex-column align-items-center mt-5">
+    <h2 class="titre-competences-ultimes">Compétences ultimes</h2>
+
+    <p-select
+        [options]="getCompetenceUltime() ?? []"
+        optionLabel="nom"
+        placeholder="Choisir une compétence"
+        (onChange)="competenceUltimeSelectionnee.set($event.value)">
+    </p-select>
+
+    <p class="description">{{ competenceUltimeSelectionnee()?.description }}</p>
+
+     @if (competenceUltimeSelectionnee()) {
+    <video
+        [src]="'/videos/' + personnage()?.nom + '_' + competenceUltimeSelectionnee()?.id + '.mp4'"
+        controls
+        style="width: 100%; max-width: 800px;">
+    </video>
+}
+</div>
+
+
+
+
+
+</div>
+

@@ -1,0 +1,44 @@
+.page-detail{
+    background-color: #06162e;
+    min-height: 100vh;
+}
+
+
+.image-heros {
+    position: relative;
+    height: 600px;
+    width: 100%;
+    display: block;
+}
+
+.nom-heros {
+    position: absolute;
+    top: 30rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #af9344da;
+}
+
+.personnages{
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+.titre-competences-universelles{
+    color: #af9344da;
+}
+
+.titre-competences-signatures{
+    color: #af9344da;
+}
+
+.titre-competences-ultimes{
+    color: #af9344da;
+}
+
+.description{
+    color: #af9344da;
+}

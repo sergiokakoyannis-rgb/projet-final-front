@@ -12,5 +12,6 @@ import { PersonnageCard } from '../personnage-card/personnage-card';
 export class PersonnageList {
   personnageService = inject(PersonnageService)
 
+  //!GetAll  
   personnagesList = toSignal(this.personnageService.GetAll())
 }
