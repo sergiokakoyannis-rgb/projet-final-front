@@ -1,0 +1,64 @@
+<p-card class="flex mx-auto mt-6" style="width: 570px;">
+    <form [formGroup]="form">
+        <div class="field">
+            <label for="nom">Nom</label>
+            <input formControlName="nom" pInputText class="flex w-full ">
+            <small>Champ requis</small>
+        </div>
+
+        <div class="field">
+            <label for="description">Description</label>
+            <input formControlName="description" pInputText class="flex w-full">
+            <small>Champ requis</small>
+        </div>
+
+        <div class="field">
+            <label for="niveauRequis">Niveau requis</label>
+            <input formControlName="niveauRequis" pInputText class="flex w-full type:number">
+            <small>Champ requis</small>
+        </div>
+
+
+        <div class="field">
+            <label>Catégorie</label>
+            <p-select
+                (onChange)="CategorieChange()"              //On utilise la méthode crée car quand on choisi un nom puis on revient sur universelle ça garde le nom et avec la méthode ça repropose le choix
+                optionLabel="label"                         //Vu que nous avons rajouté un label dans le []
+                optionValue="value"                        //Vu que nous avons rajouté un value dans le []
+                [options]="categories"
+                formControlName="categorie"
+                placeholder="Choisir une catégorie"
+                styleClass="w-full">
+            </p-select>
+            <small>Champ requis</small>
+        </div>
+
+        <!--CONDITION QUI AFFICHE NOM HEROS SAUF SI CEST UNIVERSELLE-->
+       @if(form.controls.categorie.value === 'CompetenceSignature' ||
+           form.controls.categorie.value === 'CompetenceUltime')
+       {
+            <div class="field">
+            <label>Nom héros</label>
+            <p-select
+                optionLabel="nom"                           //Affiche les noms dans le menu déroulant
+                optionValue="nom"                           //Ce que le form enregistre donc que le nom
+                [options]="personnageList()"
+                formControlName="nomHeros"                  //Formulaire
+                placeholder="Choisir un héros"              //Ce qui est affiché par défaut
+                styleClass="w-full">
+            </p-select>
+            <small>Champ requis</small>
+        </div>
+       }
+        
+
+
+        <!--BOUTONS-->
+        <div class="flex justify-content-end gap-2">
+        <button pButton severity="secondary" routerLink="/personnage-list">Annuler</button>
+        <button pButton>Créer</button>
+        </div>
+        
+
+    </form>
+</p-card>

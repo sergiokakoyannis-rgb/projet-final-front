@@ -23,6 +23,7 @@ export class PersonnageDetail {
   competenceUniverselleSelectionnee = signal<Competence | null>(null);
   competenceSignatureSelectionnee = signal<Competence | null>(null);
   competenceUltimeSelectionnee = signal<Competence | null>(null);
+  
 
 
  //! Pour le GetById

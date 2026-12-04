@@ -42,3 +42,14 @@
 .description{
     color: #af9344da;
 }
+
+.couleur-para{
+    color: #af9344da;
+    font-size: large;
+}
+
+.button-ajouterCompetence{
+    position: absolute;
+    top:1rem;
+    right:10.5rem;
+}
