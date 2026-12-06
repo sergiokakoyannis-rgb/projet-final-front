@@ -1,11 +1,12 @@
+import { Competence } from './../../Models/Competence';
+import { CompetenceService } from './../../Services/service-competence';
 import { FormControl, FormGroup, Validators,ReactiveFormsModule} from '@angular/forms';
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, input } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { Card } from 'primeng/card';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { InputText } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
-import { CompetenceService } from '../../Services/service-competence';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PersonnageService } from '../../Services/service-personnage';
 import { value } from '@primeuix/themes/aura/knob';
@@ -20,9 +21,14 @@ export class FormCompetence {
 
 //!INJECTION
 personnageService = inject(PersonnageService)
+competenceService = inject(CompetenceService)
+router = inject(Router)
 
 //!Récupération de la liste
 personnageList = toSignal(this.personnageService.GetAll())
+
+//!Pour le GetById
+competenceId = input<number>();         //!Angular fait le lien avec la route portant le même nom grâce au withcomponentbinding mit de le config
 
 
 
@@ -48,11 +54,70 @@ form = new FormGroup({
 CategorieChange(){
   if(this.form.controls.categorie.value === 'CompetenceUniverselle'){
 
-  this.form.controls.nomHeros.setValue(null);
+  this.form.controls.nomHeros.setValue(null);                             //!VIDE LE NOM DU HEROS
+  this.form.controls.nomHeros.clearValidators();                          //!RETIRE LES VALIDATIONS
+  }
+
+  else if(this.form.controls.categorie.value ==='CompetenceSignature' || this.form.controls.categorie.value === 'CompetenceUltime' ){
+    this.form.controls.nomHeros.setValidators(Validators.required);      //!AJOUTE LE REQUIRED
+  }
+
+  this.form.controls.nomHeros.updateValueAndValidity();                 //!DEMANDE A ANGULAR DE RECALCULER SI LE CHAMP EST VALIDE 
+}
+
+
+
+
+constructor(){
+effect(() => {
+  const competenceId = this.competenceId();
+  if(competenceId){
+    this.competenceService.GetById(competenceId).subscribe(competence => {
+      this.form.patchValue({
+        nom:competence.nom,
+        description:competence.description,
+        niveauRequis:competence.niveauRequis,
+        categorie:competence.categorie,
+        nomHeros:competence.nomHeros
+      })
+    })
+  }
+})
+}
+
+
+submit(){
+  this.form.markAllAsTouched();
+  if(this.form.invalid)return;
+  const valeurDuForm = this.form.getRawValue();
+  const competenceId = this.competenceId();
+
+  if(competenceId){
+    this.competenceService.Update(competenceId,valeurDuForm).subscribe(()=>{
+      void this.router.navigate(['/personnage-list'])
+    })
+  }
+  else{
+    this.competenceService.Create(valeurDuForm).subscribe(()=>{
+    void this.router.navigate(['/personnage-list'])
+  })
+  }
+}
+
+Delete(){
+
+  this.competenceService.Delete(this.competenceId()!).subscribe(()=>{
+    void this.router.navigate(['/personnage-list'])
+  })
 }
 }
 
-}
+
+
+
+
+
+
 
 
 

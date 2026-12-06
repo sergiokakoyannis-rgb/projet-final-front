@@ -47,6 +47,15 @@
 
     <p class="description">{{ competenceUniverselleSelectionnee()?.description }}</p>
 
+    <!--BOUTTON MODIFIER-->
+    @if(competenceUniverselleSelectionnee()){
+        <button class="boutton-modifier"
+         pButton
+         [routerLink]="['/form-competence', competenceUniverselleSelectionnee()?.id]">
+            <i class="icon pi pi-pencil icon-modifier"></i>
+        </button>
+    }
+
    @if (competenceUniverselleSelectionnee()) {
     <video
         [src]="'/videos/' + personnage()?.nom + '_' + competenceUniverselleSelectionnee()?.id + '.mp4'"
@@ -69,6 +78,15 @@
 
     <p class="description">{{ competenceSignatureSelectionnee()?.description }}</p>
 
+    <!--BOUTTON MODIFIER-->
+    @if(competenceSignatureSelectionnee()){
+        <button class="boutton-modifier"
+         pButton
+         [routerLink]="['/form-competence', competenceSignatureSelectionnee()?.id]">
+            <i class="icon pi pi-pencil icon-modifier"></i>
+        </button>
+    }
+
      @if (competenceSignatureSelectionnee()) {
     <video
         [src]="'/videos/' + personnage()?.nom + '_' + competenceSignatureSelectionnee()?.id + '.mp4'"
@@ -90,6 +108,15 @@
         </p-select>
 
         <p class="description">{{ competenceUltimeSelectionnee()?.description }}</p>
+
+        <!--BOUTTON MODIFIER-->
+        @if(competenceUltimeSelectionnee()){
+        <button class="boutton-modifier-ultime"
+         pButton
+         [routerLink]="['/form-competence', competenceUltimeSelectionnee()?.id]">
+            <i class="icon pi pi-pencil icon-modifier"></i>
+        </button>
+    }
 
         @if (competenceUltimeSelectionnee()) {
         <video

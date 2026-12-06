@@ -13,5 +13,6 @@ export const routes: Routes = [
     {path: 'form-personnage',component:FormPersonnage},
     {path:'form-personnage/:personnageId',component:FormPersonnage},            /*On a rajouté l'input que l'on a nomé personnageId pour le getById*/
     {path:'personnage-detail/:personnageId',component:PersonnageDetail},
-    {path:'form-competence',component:FormCompetence}
+    {path:'form-competence',component:FormCompetence},
+    {path:'form-competence/:competenceId',component:FormCompetence}             /*GetById pour competence cette fois*/
 ];

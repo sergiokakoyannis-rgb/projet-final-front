@@ -1,21 +1,21 @@
 <p-card class="flex mx-auto mt-6" style="width: 570px;">
-    <form [formGroup]="form">
+    <form [formGroup]="form" (ngSubmit)="submit()">
         <div class="field">
             <label for="nom">Nom</label>
             <input formControlName="nom" pInputText class="flex w-full ">
-            <small>Champ requis</small>
+            <small class="invalid-feedback">Champ requis</small>
         </div>
 
         <div class="field">
             <label for="description">Description</label>
             <input formControlName="description" pInputText class="flex w-full">
-            <small>Champ requis</small>
+            <small class="invalid-feedback">Champ requis</small>
         </div>
 
         <div class="field">
             <label for="niveauRequis">Niveau requis</label>
-            <input formControlName="niveauRequis" pInputText class="flex w-full type:number">
-            <small>Champ requis</small>
+            <input formControlName="niveauRequis" pInputText class="flex w-full" type="number">
+            <small class="invalid-feedback">Champ requis</small>
         </div>
 
 
@@ -30,7 +30,7 @@
                 placeholder="Choisir une catégorie"
                 styleClass="w-full">
             </p-select>
-            <small>Champ requis</small>
+            <small class="invalid-feedback">Champ requis</small>
         </div>
 
         <!--CONDITION QUI AFFICHE NOM HEROS SAUF SI CEST UNIVERSELLE-->
@@ -47,7 +47,7 @@
                 placeholder="Choisir un héros"              //Ce qui est affiché par défaut
                 styleClass="w-full">
             </p-select>
-            <small>Champ requis</small>
+            <small class="invalid-feedback">Champ requis</small>
         </div>
        }
         
@@ -55,9 +55,15 @@
 
         <!--BOUTONS-->
         <div class="flex justify-content-end gap-2">
-        <button pButton severity="secondary" routerLink="/personnage-list">Annuler</button>
-        <button pButton>Créer</button>
+
+            @if(competenceId()){
+            <button class="mr-auto" pButton severity="danger" type="button" (click)="Delete()">Supprimer</button>
+        }
+
+        <button pButton severity="secondary" [routerLink]="['/personnage-detail',this.competenceId()]">Annuler</button>
+        <button pButton type="submit">{{competenceId()?'Modifier' : 'Créer'}}</button>
         </div>
+
         
 
     </form>

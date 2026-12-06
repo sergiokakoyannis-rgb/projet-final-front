@@ -1,0 +1,14 @@
+.invalid-feedback{
+    display:none;
+    color: var(--p-red-500);
+}
+
+.ng-invalid.ng-touched +  .invalid-feedback,                      
+.ng-invalid.ng-dirty+ .invalid-feedback{
+    display: block;
+}
+
+
+.p-inputtext.ng-invalid.ng-touched{                            
+    border-color: var(--p-inputtext-invalid-border-color);
+}
