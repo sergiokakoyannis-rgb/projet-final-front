@@ -45,11 +45,18 @@
         placeholder="Choisir une compétence">
     </p-select>
 
+    <!--DESCRIPTION-->
     <p class="description">{{ competenceUniverselleSelectionnee()?.description }}</p>
+
+    <!--NIVEAU REQUIS-->
+    @if(competenceUniverselleSelectionnee()){
+        <p class="niveauRequis">Niveau requis : {{competenceUniverselleSelectionnee()?.niveauRequis}}</p>
+    }
+    
 
     <!--BOUTTON MODIFIER-->
     @if(competenceUniverselleSelectionnee()){
-        <button class="boutton-modifier"
+        <button class="boutton-modifier-universelle"
          pButton
          [routerLink]="['/form-competence', competenceUniverselleSelectionnee()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
@@ -76,11 +83,17 @@
         (onChange)="competenceSignatureSelectionnee.set($event.value)">
     </p-select>
 
+    <!--DESCRIPTION-->
     <p class="description">{{ competenceSignatureSelectionnee()?.description }}</p>
+
+    <!--NIVEAU REQUIS-->
+     @if(competenceSignatureSelectionnee()){
+        <p class="niveauRequis">Niveau requis : {{competenceSignatureSelectionnee()?.niveauRequis}}</p>
+    }
 
     <!--BOUTTON MODIFIER-->
     @if(competenceSignatureSelectionnee()){
-        <button class="boutton-modifier"
+        <button class="boutton-modifier-signature"
          pButton
          [routerLink]="['/form-competence', competenceSignatureSelectionnee()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
@@ -107,7 +120,13 @@
             (onChange)="competenceUltimeSelectionnee.set($event.value)">
         </p-select>
 
+        <!--DESCRIPTION-->
         <p class="description">{{ competenceUltimeSelectionnee()?.description }}</p>
+
+        <!--NIVEAU REQUIS-->
+     @if(competenceUltimeSelectionnee()){
+        <p class="niveauRequis">Niveau requis : {{competenceUltimeSelectionnee()?.niveauRequis}}</p>
+    }
 
         <!--BOUTTON MODIFIER-->
         @if(competenceUltimeSelectionnee()){

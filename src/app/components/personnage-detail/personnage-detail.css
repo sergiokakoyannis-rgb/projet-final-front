@@ -40,7 +40,7 @@
 }
 
 .description{
-    color: #af9344da;
+    color: #c9b26dda; 
 }
 
 .couleur-para{
@@ -54,17 +54,32 @@
     right:10.5rem;
 }
 
-.boutton-modifier{
-    bottom:8.8rem;
+.boutton-modifier-universelle{
+    bottom:13rem;
     left:13rem;
 }
 
+.boutton-modifier-signature{
+    bottom:13rem;
+    left:12rem;
+}
+
 .boutton-modifier-ultime{
-    bottom:8.8rem;
-    left:11rem;
+    bottom:13rem;
+    left:10.5rem;
 }
 
 .icon-modifier{
-    font-size: x-small;
+    font-size:x-small;
+}
+
+.niveauRequis{
+    
+    color: #d4b76a;
+    border: 1px solid #8b7847;
+    border-radius: 6px;
+    padding: 6px 15px;
+    width: fit-content;                         /*l'encadrement prend uniquement la place nécessaire pour afficher le niv et s'adapte si ça augmente*/
+
 }
 
