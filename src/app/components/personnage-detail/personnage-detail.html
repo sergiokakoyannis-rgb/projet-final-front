@@ -17,7 +17,7 @@
 <button class="personnages" pButton routerLink="/personnage-list">Personnages</button>
 
 <!--BOUTON AJOUTER COMPETENCE-->
-<button class="button-ajouterCompetence" routerLink="/form-competence" pButton>Ajouter compétence</button>
+<button class="button-ajouterCompetence" [routerLink]="['/form-competence/ajouter', personnage()?.id]" pButton>Ajouter compétence</button>
 
 <!--NOM HEROS-->
 <h1 class="nom-heros">{{ personnage()?.nom }}</h1>
@@ -58,7 +58,7 @@
     @if(competenceUniverselleSelectionnee()){
         <button class="boutton-modifier-universelle"
          pButton
-         [routerLink]="['/form-competence', competenceUniverselleSelectionnee()?.id]">
+        [routerLink]="['/form-competence', competenceUniverselleSelectionnee()?.id, personnage()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
         </button>
     }
@@ -95,7 +95,7 @@
     @if(competenceSignatureSelectionnee()){
         <button class="boutton-modifier-signature"
          pButton
-         [routerLink]="['/form-competence', competenceSignatureSelectionnee()?.id]">
+         [routerLink]="['/form-competence', competenceSignatureSelectionnee()?.id, personnage()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
         </button>
     }
@@ -132,7 +132,7 @@
         @if(competenceUltimeSelectionnee()){
         <button class="boutton-modifier-ultime"
          pButton
-         [routerLink]="['/form-competence', competenceUltimeSelectionnee()?.id]">
+         [routerLink]="['/form-competence', competenceUltimeSelectionnee()?.id, personnage()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
         </button>
     }

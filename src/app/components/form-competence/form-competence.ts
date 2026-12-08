@@ -29,6 +29,7 @@ personnageList = toSignal(this.personnageService.GetAll())
 
 //!Pour le GetById
 competenceId = input<number>();         //!Angular fait le lien avec la route portant le même nom grâce au withcomponentbinding mit de le config
+personnageId = input<number>();
 
 
 
@@ -94,12 +95,12 @@ submit(){
 
   if(competenceId){
     this.competenceService.Update(competenceId,valeurDuForm).subscribe(()=>{
-      void this.router.navigate(['/personnage-list'])
+      void this.router.navigate(['/personnage-detail', this.personnageId()])
     })
   }
   else{
     this.competenceService.Create(valeurDuForm).subscribe(()=>{
-    void this.router.navigate(['/personnage-list'])
+    void this.router.navigate(['/personnage-detail', this.personnageId()])
   })
   }
 }
@@ -107,7 +108,7 @@ submit(){
 Delete(){
 
   this.competenceService.Delete(this.competenceId()!).subscribe(()=>{
-    void this.router.navigate(['/personnage-list'])
+    void this.router.navigate(['/personnage-detail', this.personnageId()])
   })
 }
 }

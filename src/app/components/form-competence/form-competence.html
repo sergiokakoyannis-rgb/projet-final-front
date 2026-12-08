@@ -60,8 +60,8 @@
             <button class="mr-auto" pButton severity="danger" type="button" (click)="Delete()">Supprimer</button>
         }
 
-        <button pButton severity="secondary" [routerLink]="['/personnage-detail',this.competenceId()]">Annuler</button>
-        <button pButton type="submit">{{competenceId()?'Modifier' : 'Créer'}}</button>
+        <button pButton severity="secondary" [routerLink]="['/personnage-detail', personnageId()]">Annuler</button>
+        <button pButton type="submit" >{{competenceId()?'Modifier' : 'Créer'}}</button>
         </div>
 
         
