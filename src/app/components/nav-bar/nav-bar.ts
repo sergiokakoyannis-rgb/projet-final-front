@@ -1,6 +1,7 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { ButtonDirective } from 'primeng/button';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../auth/auth-service';
 
 @Component({
   imports: [ButtonDirective, RouterLink],
@@ -9,6 +10,8 @@ import { RouterLink } from '@angular/router';
   templateUrl: './nav-bar.html',
 })
 export class NavBar {
+
+
 
 
 constructor(){

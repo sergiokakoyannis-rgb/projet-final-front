@@ -1,0 +1,25 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+    <p-card class="flex mx-auto mt-6" style="width: 570px;">
+
+        <!--EMAIL-->
+        <div class="field">
+            <label for="email">Email</label>
+            <input formControlName="email" pInputText class="w-full">
+            <small class="invalid-feedback">Email required</small>
+        </div>
+
+        <!--PASSWORD-->
+        <div class="field">
+            <label for="password">Password</label>
+            <input formControlName="password" pInputText class="w-full" type="password">
+            <small class="invalid-feedback">1 maj-6caract.-1number and special caract.</small>
+        </div>
+
+        <!--BOUTONS-->
+        <div class="flex justify-content-end">
+        <button pButton severity="secondary" type="button" routerLink="/">Annuler</button>
+        <button pButton type="submit">Connexion</button>
+        </div>
+
+    </p-card>
+</form>

@@ -1,10 +1,13 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura'
 import { definePreset } from '@primeuix/themes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './auth/auth-interceptor';
+import { AuthService } from './auth/auth-service';
+
 
 
 
@@ -33,8 +36,9 @@ semantic:{
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes,withComponentInputBinding()),        /*On met le with.... pour le GetById et communiquer avec l'input personnageId*/
-    provideHttpClient(),
+    provideRouter(routes,withComponentInputBinding()),                       /*On met le with.... pour le GetById et communiquer avec l'input personnageId*/
+    provideHttpClient(withInterceptors([authInterceptor])),                  /*Interceptor*/
+    provideAppInitializer(()=> inject(AuthService).loadCurrentUser()),       /*permet d'exécuter une action au démarrage d'Angular, Ici de rapeller loadC..*/
 
     providePrimeNG({
       license: 'eyJpZCI6IjI4MzNkZWE0LWRhMzgtNGUwYS1hOTJmLWQzOTQyNWY4YjM5NCIsInByb2R1Y3QiOiJwcmltZXVpIiwidGllciI6ImNvbW11bml0eSIsInR5cGUiOiJkZXYiLCJpYXQiOjE3OTUzNjA2NzAsImV4cCI6MTgyNjg5NjY3MH0.lBPd36O8Z6UM0M3iG37h_CRANMv4ZSDgj0vQFr1SdFRqc-NemrhMgAOOa_KHDahy2GjCswWdL6J-ZeC2nhlYDQ',

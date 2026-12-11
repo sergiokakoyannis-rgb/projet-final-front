@@ -19,9 +19,9 @@
             </div>
 
 
-            <div class="flex gap-2">
+            <div class="flex gap-2 ml-8">
                 <button class="ajouter" pButton routerLink="/form-personnage">Ajouter</button>
-                <button class="connexion" pButton>Connexion</button>
+                <button class="connexion" pButton routerLink="auth-form">Connexion</button>
                 <button pButton (click)="isDark.update(value => !value)">
                     <i [class]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
                 </button>
