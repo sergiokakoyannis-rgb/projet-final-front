@@ -19,8 +19,8 @@ currentUser = signal<CurrentUser | undefined>(undefined)
 
 //!Récupère le JWT.
 login(email:string,password:string){
-    return this.httpClient.post<{Token:string}>(`${this.baseUrl}/login`,{email,password})
-    .pipe(tap(response => localStorage.setItem('token',response.Token)),
+    return this.httpClient.post<{token:string}>(`${this.baseUrl}/login`,{email,password})
+    .pipe(tap(response => localStorage.setItem('token',response.token)),
     //!SwitchMap à le rôle de passerelle pour passer à loadCurrentUser une fois le jwt reçu
     switchMap(() => this.loadCurrentUser())
 )

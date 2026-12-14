@@ -2,32 +2,46 @@
 
     <div class="grid align-items-center">
 
-        <div class="col-4"></div>                                                       <!--Cette div sert juste à combler lespace à gauche-->
 
-
-            <div class="col-4 text-center">
-             <a class="a" routerLink="/"><h1 class="h1">Olympe wiki</h1></a>                     <!--"Titre de la page cliquable vers le menu"-->             
-            </div>
-
-          <div class="col-4 flex justify-content-end align-items-center">
-
-
-            <div class="les3boutons flex gap-2 mr-8">
+            <!--BOUTON DE GAUCHE-->
+            <div class="les3boutons flex col-4 gap-2 justify-content-end">
                 <button class="accueil" pButton routerLink="/">Accueil</button>
                 <button class="personnages" pButton routerLink="/personnage-list">Personnages</button>
                 <button class="zones" pButton>Zones</button>
             </div>
 
 
-            <div class="flex gap-2 ml-8">
-                <button class="ajouter" pButton routerLink="/form-personnage">Ajouter</button>
-                <button class="connexion" pButton routerLink="auth-form">Connexion</button>
+            <!--BOUTONS DU MILIEU-->
+            <div class="flex col-4 justify-content-center align-items-center relative">
+             <a class="a" routerLink="/">
+                <h1 class="h1">Olympe wiki</h1>
+            </a>      
+            @if(this.authService.currentUser()?.role === 'Admin'){
+                <button class="ajouter" pButton routerLink="/form-personnage" >Ajouter un héro</button>
+            }                      
+                 
+            </div>
+
+
+            <!--BOUTONS DE DROITE-->
+            <div class="flex col-4 gap-2 justify-content-end">
+                <small class="small-username flex align-items-center mr-2">{{this.authService.currentUser()?.username}}</small>
+
+                 @if(this.authService.currentUser()){
+                    <i class="flex align-items-center mr-2 pi pi-user icon"></i>
+                    <button class="connexion" pButton (click)="this.authService.logout()">Deconnexion</button>
+                }
+                @else {
+                    
+                    <button class="connexion" pButton routerLink="auth-form">Connexion</button>
+                }
+
                 <button pButton (click)="isDark.update(value => !value)">
                     <i [class]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
                 </button>
             </div>
 
-        </div>
+        
 
     </div>
 

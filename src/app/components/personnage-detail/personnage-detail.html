@@ -17,7 +17,10 @@
 <button class="personnages" pButton routerLink="/personnage-list">Personnages</button>
 
 <!--BOUTON AJOUTER COMPETENCE-->
-<button class="button-ajouterCompetence" [routerLink]="['/form-competence/ajouter', personnage()?.id]" pButton>Ajouter compétence</button>
+@if(this.authService.currentUser()?.role === 'Admin'){
+    <button class="button-ajouterCompetence" [routerLink]="['/form-competence/ajouter', personnage()?.id]" pButton>Ajouter compétence</button>
+}
+
 
 <!--NOM HEROS-->
 <h1 class="nom-heros">{{ personnage()?.nom }}</h1>
@@ -55,6 +58,7 @@
     
 
     <!--BOUTTON MODIFIER-->
+   @if(this.authService.currentUser()?.role === 'Admin'){
     @if(competenceUniverselleSelectionnee()){
         <button class="boutton-modifier-universelle"
          pButton
@@ -62,6 +66,8 @@
             <i class="icon pi pi-pencil icon-modifier"></i>
         </button>
     }
+   } 
+    
 
    @if (competenceUniverselleSelectionnee()) {
     <video
@@ -71,6 +77,8 @@
     </video>
 }
 </div>
+
+
 
 <!--COMPETENCE SIGNATURE-->
 <div class="flex flex-column align-items-center mt-5">
@@ -92,13 +100,16 @@
     }
 
     <!--BOUTTON MODIFIER-->
-    @if(competenceSignatureSelectionnee()){
+    @if(this.authService.currentUser()?.role === 'Admin'){
+        @if(competenceSignatureSelectionnee()){
         <button class="boutton-modifier-signature"
          pButton
          [routerLink]="['/form-competence', competenceSignatureSelectionnee()?.id, personnage()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
         </button>
     }
+    } 
+    
 
      @if (competenceSignatureSelectionnee()) {
     <video
@@ -129,13 +140,16 @@
     }
 
         <!--BOUTTON MODIFIER-->
-        @if(competenceUltimeSelectionnee()){
+       @if(this.authService.currentUser()?.role === 'Admin'){
+         @if(competenceUltimeSelectionnee()){
         <button class="boutton-modifier-ultime"
          pButton
          [routerLink]="['/form-competence', competenceUltimeSelectionnee()?.id, personnage()?.id]">
             <i class="icon pi pi-pencil icon-modifier"></i>
         </button>
     }
+       } 
+       
 
         @if (competenceUltimeSelectionnee()) {
         <video

@@ -8,17 +8,52 @@
             <small class="invalid-feedback">Email required</small>
         </div>
 
+
+        <!--USERNAME-->
+        @if(isRegister()){
+            <div class="field">
+                <label for="username">Username</label>
+                <input formControlName="username" pInputText class="w-full">
+                <small class="invalid-feedback">Username required</small>
+            </div>
+        }
+
+
+
         <!--PASSWORD-->
         <div class="field">
             <label for="password">Password</label>
             <input formControlName="password" pInputText class="w-full" type="password">
-            <small class="invalid-feedback">1 maj-6caract.-1number and special caract.</small>
+            <small class="invalid-feedback">
+                @if(form.controls.password.hasError('required')){
+                    Le mot de passe est requis
+                }
+                @else if (form.controls.password.hasError('minlength')) {
+                    Minimum 6 caractères obligatoires
+                }
+                @else if (isRegister() && !form.controls.password.value.match('[A-Z]')) {
+                    Une majuscule est obligatoire
+                }
+                @else if(isRegister()&& !form.controls.password.value.match('[a-z]')){
+                    Une minuscule est obligatoire
+                }
+                @else if(isRegister() && !form.controls.password.value.match('[0-9]')){
+                    Un nombre est obligatoire
+                }
+                @else if (isRegister() && !form.controls.password.value.match('[^a-zA-Z0-9]')){
+                    Un caractère spécial est obligatoire
+                }
+            </small>
         </div>
 
+
+        
+
         <!--BOUTONS-->
-        <div class="flex justify-content-end">
-        <button pButton severity="secondary" type="button" routerLink="/">Annuler</button>
-        <button pButton type="submit">Connexion</button>
+        <div class="flex justify-content-end gap-2">
+        <button pButton severity="secondary" type="button" (click)="changeMode()">{{isRegister()? 'Connexion' : 'Inscription'}}</button>
+        <button pButton severity="danger" type="button" routerLink="/">Annuler</button>
+        <button pButton type="submit">{{isRegister()? 'Sinscrire' : 'Se connecter'}}</button>
         </div>
 
     </p-card>

@@ -5,7 +5,7 @@
 
 
 body{
-    background-image: url("../public/images/theme-grec-jour.png");           /* Ajoute l'image en fond dans css*/
+    background-image: url("../public/images/theme-grec-jour-new.png");           /* Ajoute l'image en fond dans css*/
     background-size: cover;                                                  /* Pour que l'image prenne toute la place*/
     background-repeat: no-repeat;                                            /* Pour que l'image ne se répète pas*/
     background-position: center top;
@@ -16,6 +16,6 @@ body{
 
 
 .mode-sombre body{                                                          /* Pour utiliser le mode sombre*/
-    background-image: url("../public/images/theme-grec-nuit.png");
+    background-image: url("../public/images/theme-grec-nuit-new.png");
 }
 

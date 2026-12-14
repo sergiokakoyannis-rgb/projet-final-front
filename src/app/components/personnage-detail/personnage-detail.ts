@@ -7,6 +7,7 @@ import { CompetenceService } from '../../Services/service-competence';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SelectModule } from 'primeng/select';
 import { Competence } from '../../Models/Competence';
+import { AuthService } from '../../auth/auth-service';
 
 @Component({
   imports: [ButtonDirective, RouterLink, SelectModule],
@@ -16,9 +17,13 @@ import { Competence } from '../../Models/Competence';
 })
 export class PersonnageDetail {
 
+  //!INJECTIONS
   personnageId = input<number>() 
   personnageService = inject(PersonnageService)
   competenceService = inject(CompetenceService)
+  authService = inject(AuthService)
+
+
   personnage = signal<Personnage | undefined>(undefined)
   competenceUniverselleSelectionnee = signal<Competence | null>(null);
   competenceSignatureSelectionnee = signal<Competence | null>(null);

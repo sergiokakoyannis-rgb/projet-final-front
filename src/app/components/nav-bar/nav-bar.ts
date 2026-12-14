@@ -1,17 +1,19 @@
 import { Component, effect, inject, signal } from '@angular/core';
-import { ButtonDirective } from 'primeng/button';
+import { ButtonDirective, ButtonIcon } from 'primeng/button';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../auth/auth-service';
+import { AuthForm } from '../../auth/auth-form/auth-form';
 
 @Component({
-  imports: [ButtonDirective, RouterLink],
+  imports: [ButtonDirective, RouterLink, ButtonIcon],
   selector: 'app-nav-bar',
   styleUrl: './nav-bar.css',
   templateUrl: './nav-bar.html',
 })
 export class NavBar {
 
-
+//!INJECTION
+authService = inject(AuthService)
 
 
 constructor(){

@@ -32,12 +32,27 @@
 
 .ajouter{
     opacity: 0.9;
-    
     text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+    position:absolute;
+    right: 0;
+    
+
 }
 
 .connexion{
     opacity: 0.9;
-   
     text-shadow: 1px 1px 3px #052d55, -1px -1px 3px #2a67a8;
+}
+
+
+
+.small-username{
+    color: white;
+    font-size:large;
+}
+
+.icon{
+
+    color: white;
+   
 }
