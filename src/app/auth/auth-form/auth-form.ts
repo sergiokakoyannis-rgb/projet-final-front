@@ -8,6 +8,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../auth-service';
 
+
 @Component({
   imports: [Card, ButtonDirective, InputText, RouterLink,ReactiveFormsModule],
   selector: 'app-auth-form',
@@ -23,6 +24,7 @@ export class AuthForm {
 
 
   isRegister = signal(false)
+  loginError = signal(false)
 
 
 
@@ -65,6 +67,7 @@ this.isRegister.update(value => !value)
 
   
   submit(){
+    this.loginError.set(false)
     this.form.markAllAsTouched();
     if(this.form.invalid)return;
 
@@ -77,14 +80,29 @@ this.isRegister.update(value => !value)
     }
 
     else{
-      return this.authService.login(valeurRecupérer.email,valeurRecupérer.password).subscribe(()=>{
-      this.router.navigate(['/'])
+      return this.authService.login(valeurRecupérer.email,valeurRecupérer.password).subscribe({
+        next :() => {
+          this.router.navigate(['/']);
+        },
+
+        error:(err) => {
+          if(err.status === 401){
+            this.loginError.set(true)
+          }
+        }
+        
     })
     }
  
   }
 
 
+
+
+
+
+
+  
 
   logout(){
     if(this.authService.currentUser()){

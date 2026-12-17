@@ -36,8 +36,16 @@
         <button pButton  [routerLink]="['/form-personnage',this.personnage()?.id]"><i class="icon pi pi-pencil"></i></button>
       }
     
-    <button pButton><i class="pi pi-thumbs-up"></i></button>
-    <button pButton><i class="pi pi-thumbs-down"></i></button>
+
+      <!--le if pour éviter un undefined-->
+      @if(personnage(); as personnageActuel){
+
+        <button pButton (click)="UpVote(personnageActuel.id)"><i class="pi pi-thumbs-up"></i></button>
+        <small class=" flex mt-1 small-like">{{this.likes()}}</small>
+        <button pButton severity="danger" (click)="DownVote(personnageActuel.id)"><i class="pi pi-thumbs-down"></i></button>
+        <small class="flex mt-1 small-dislike">{{this.dislikes()}}</small>
+      }
+    
     </div>
 
     

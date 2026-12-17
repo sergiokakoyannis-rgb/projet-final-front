@@ -23,7 +23,15 @@
         <!--PASSWORD-->
         <div class="field">
             <label for="password">Password</label>
-            <input formControlName="password" pInputText class="w-full" type="password">
+
+            <!--Cette div et ce button pour afficher l'oeil pour le password-->
+        <div class="relative">
+               <button type="button" 
+                  class="pi pi-eye absolute right-0 top-0 m-2 border-none bg-transparent cursor-pointer"
+                 (click)="pwd.type = pwd.type === 'password' ? 'text' : 'password'">
+              </button>
+
+            <input #pwd formControlName="password" pInputText class="w-full" type="password" (input)="loginError.set(false)">
             <small class="invalid-feedback">
                 @if(form.controls.password.hasError('required')){
                     Le mot de passe est requis
@@ -44,6 +52,10 @@
                     Un caractère spécial est obligatoire
                 }
             </small>
+        </div>
+            @if(!isRegister() && loginError()){
+                <small class="text-red-500">Adresse e-mail ou mot de passe incorrect</small>
+            }
         </div>
 
 
