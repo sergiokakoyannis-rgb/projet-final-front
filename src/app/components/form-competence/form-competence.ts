@@ -10,6 +10,7 @@ import { SelectModule } from 'primeng/select';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PersonnageService } from '../../Services/service-personnage';
 import { value } from '@primeuix/themes/aura/knob';
+import { MessageService } from 'primeng/api';
 
 @Component({
   imports: [ButtonModule, Card, RouterLink, InputText,SelectModule,ReactiveFormsModule],
@@ -23,6 +24,7 @@ export class FormCompetence {
 personnageService = inject(PersonnageService)
 competenceService = inject(CompetenceService)
 router = inject(Router)
+messageService = inject(MessageService)
 
 //!Récupération de la liste
 personnageList = toSignal(this.personnageService.GetAll())
@@ -93,22 +95,29 @@ submit(){
   const valeurDuForm = this.form.getRawValue();
   const competenceId = this.competenceId();
 
+
+  //!UPDATE/CREATE
   if(competenceId){
     this.competenceService.Update(competenceId,valeurDuForm).subscribe(()=>{
       void this.router.navigate(['/personnage-detail', this.personnageId()])
+      this.messageService.add({severity:'success',summary:'Modification',detail:'La compétence a été modifié avec succès'});
     })
   }
   else{
     this.competenceService.Create(valeurDuForm).subscribe(()=>{
     void this.router.navigate(['/personnage-detail', this.personnageId()])
+    this.messageService.add({severity:'success',summary:'Création',detail:'La compétence a été crée avec succès'});
   })
   }
 }
 
+
+//!DELETE
 Delete(){
 
   this.competenceService.Delete(this.competenceId()!).subscribe(()=>{
     void this.router.navigate(['/personnage-detail', this.personnageId()])
+    this.messageService.add({severity:'success',summary:'Suppréssion',detail:'La compétence a été supprimée avec succès'});
   })
 }
 }

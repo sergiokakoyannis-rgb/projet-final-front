@@ -10,6 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CompetenceService } from '../../Services/service-competence';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SelectModule } from 'primeng/select';
+import { MessageService } from 'primeng/api';
 
 @Component({
   imports: [Card, InputText, ButtonModule, ReactiveFormsModule, RouterLink, SelectModule],
@@ -19,9 +20,10 @@ import { SelectModule } from 'primeng/select';
 })
 export class FormPersonnage {
 
-  //* INJECTION
+  //!INJECTION
   personnageService = inject(PersonnageService)
   router = inject(Router)
+  messageService = inject(MessageService)
 
   //*SiGNALS
   //!Pour le GetById
@@ -78,12 +80,16 @@ export class FormPersonnage {
 
       this.personnageService.Update(personnageId,valeurRécupérer).subscribe(() =>{
         void this.router.navigate(['/personnage-list'])
+        this.messageService.add({severity:'success',summary:'Modification',detail:'La modification a réussie avec succès'});
       })
     }
     else{
-      this.personnageService.Create(valeurRécupérer).subscribe(() => 
+      this.personnageService.Create(valeurRécupérer).subscribe(() => {
        void this.router.navigate(['/personnage-list'])
-    );
+       this.messageService.add({severity:'success',summary:'Création',detail:'Le personnage a été crée avec succès'});
+      
+
+    });
 }
 }
 
@@ -91,6 +97,7 @@ export class FormPersonnage {
 DeletePersonnage(){
   this.personnageService.Delete(this.personnageId()!).subscribe(()=>{
     void this.router.navigate(['/personnage-list'])
+    this.messageService.add({severity:'success',summary:'Suppréssion',detail:'Le personnage a été supprimé avec succès'});
   })
 }
  

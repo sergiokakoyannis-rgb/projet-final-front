@@ -5,17 +5,17 @@
 
 
 body{
-    background-image: url("../public/images/theme-grec-jour-new.png");           /* Ajoute l'image en fond dans css*/
-    background-size: cover;                                                  /* Pour que l'image prenne toute la place*/
-    background-repeat: no-repeat;                                            /* Pour que l'image ne se répète pas*/
+    background-image: url("../public/images/theme-grec-jour-new.png");                             /* Ajoute l'image en fond dans css*/
+    background-size: cover;                                                                        /* Pour que l'image prenne toute la place*/
+    background-repeat: no-repeat;                                                                  /* Pour que l'image ne se répète pas*/
     background-position: center top;
-    background-attachment: fixed;                                           /*fond reste immobile pendant le défilement*/
-    font-family: 'Cinzel',serif;                                           /*Police d'écriture importée*/
+    background-attachment: fixed;                                                                  /*fond reste immobile pendant le défilement*/
+    font-family: 'Cinzel',serif;                                                                   /*Police d'écriture importée*/
     margin: 0;
 }
 
 
-.mode-sombre body{                                                          /* Pour utiliser le mode sombre*/
+.mode-sombre body{                                                                                 /* Pour utiliser le mode sombre*/
     background-image: url("../public/images/theme-grec-nuit-new.png");
 }
 

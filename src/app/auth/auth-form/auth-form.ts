@@ -7,6 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../auth-service';
+import { MessageService } from 'primeng/api';
 
 
 @Component({
@@ -20,6 +21,7 @@ export class AuthForm {
   //!Injection
   authService = inject(AuthService)
   router = inject(Router)
+  messageService = inject(MessageService)
 
 
 
@@ -83,6 +85,8 @@ this.isRegister.update(value => !value)
       return this.authService.login(valeurRecupérer.email,valeurRecupérer.password).subscribe({
         next :() => {
           this.router.navigate(['/']);
+          this.messageService.add({severity:'success',summary:'Connexion',detail:'La connexion a réussie'})
+
         },
 
         error:(err) => {
@@ -95,19 +99,4 @@ this.isRegister.update(value => !value)
     }
  
   }
-
-
-
-
-
-
-
-  
-
-  logout(){
-    if(this.authService.currentUser()){
-      this.authService.logout()
-    }
-  }
-  
 }

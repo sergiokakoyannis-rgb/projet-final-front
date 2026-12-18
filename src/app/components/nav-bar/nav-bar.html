@@ -29,7 +29,7 @@
 
                  @if(this.authService.currentUser()){
                     <i class="flex align-items-center mr-2 pi pi-user icon"></i>
-                    <button class="connexion" pButton (click)="this.authService.logout()">Deconnexion</button>
+                    <button class="connexion" pButton (click)="this.logout()">Deconnexion</button>
                 }
                 @else {
                     
